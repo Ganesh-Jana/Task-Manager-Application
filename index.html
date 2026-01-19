@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Task Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>TaskManager</h2>
+        <nav>
+          <a class="nav-link active" data-page="dashboard">Dashboard</a>
+          <a class="nav-link" data-page="tasks">Tasks</a>
+          <a class="nav-link" data-page="settings">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <h1 id="pageTitle">Dashboard</h1>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+          <div class="stats">
+            <div class="stat-card">
+              <h3 id="totalTasks">0</h3>
+              <p>Total Tasks</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="completedTasks">0</h3>
+              <p>Completed</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="pendingTasks">0</h3>
+              <p>Pending</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tasks -->
+        <section id="tasks" class="page">
+          <div class="card">
+            <h3>Add Task</h3>
+            <form id="taskForm">
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="Task title"
+                required
+              />
+              <input type="date" id="dueDate" />
+              <select id="priority">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button>Add</button>
+            </form>
+          </div>
+
+          <div class="filters">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="pending">Pending</button>
+            <button data-filter="completed">Completed</button>
+          </div>
+
+          <div id="taskList"></div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settings" class="page">
+          <div class="card">
+            <h3>Application Settings</h3>
+
+            <div class="setting-item">
+              <label>Dark Mode</label>
+              <button id="darkModeBtn">Toggle</button>
+            </div>
+
+            <div class="setting-item">
+              <label>Clear All Tasks</label>
+              <button id="clearTasks">Clear</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
